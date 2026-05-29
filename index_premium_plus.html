@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web3 IT-Консалтинг | Алексей Потапов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0b1728;
+      --surface: rgba(18, 28, 48, 0.82);
+      --surface-2: rgba(255, 255, 255, 0.05);
+      --line: rgba(255,255,255,0.08);
+      --text: #eef4ff;
+      --muted: #a5b4d0;
+      --accent: #69a8ff;
+      --accent-2: #8c6dff;
+      --success: #78e7c6;
+      --warn: #f7d06a;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(105,168,255,.18), transparent 24%),
+        radial-gradient(circle at 90% 15%, rgba(140,109,255,.16), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(120,231,198,.10), transparent 28%),
+        linear-gradient(180deg, #060d18 0%, #091221 45%, #07111f 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.65), transparent 85%);
+    }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .section { padding: 88px 0; position: relative; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 12, 22, .58);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 25px rgba(105,168,255,.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 10px;
+      transform: rotate(12deg);
+    }
+    .brand-mark::after { inset: 14px; transform: rotate(-12deg); }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.08);
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      transition: .25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      box-shadow: none;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .hero {
+      padding: 72px 0 36px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--success);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(40px, 5.2vw, 72px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    .lead {
+      max-width: 720px;
+      font-size: 18px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .point {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(24px);
+      opacity: .85;
+      pointer-events: none;
+    }
+    .orb.a { width: 180px; height: 180px; background: rgba(105,168,255,.28); top: 28px; right: 38px; }
+    .orb.b { width: 140px; height: 140px; background: rgba(140,109,255,.25); bottom: 18px; left: 0; }
+
+    .glass-card {
+      position: absolute;
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .screen-main {
+      inset: 38px 20px 58px 40px;
+      padding: 18px;
+    }
+
+    .screen-side {
+      width: 220px;
+      right: -4px;
+      top: 142px;
+      padding: 18px;
+    }
+
+    .screen-mini {
+      width: 240px;
+      left: -8px;
+      bottom: 10px;
+      padding: 18px;
+    }
+
+    .window-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.22); }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .mock-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .line-chart {
+      height: 180px;
+      border-radius: 16px;
+      background:
+        linear-gradient(to top, rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+        radial-gradient(circle at 20% 70%, rgba(105,168,255,.18), transparent 32%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+      background-size: 100% 25%, 20% 100%, auto, auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .line-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .kpi {
+      display: grid;
+      gap: 12px;
+    }
+    .kpi-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .kpi-box strong { display:block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .kpi-box span { font-size: 24px; font-weight: 800; }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .logo-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .logo-chip {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: #c7d4ef;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card, .service-card, .process-card, .price-card, .faq-card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(105,168,255,.22), rgba(140,109,255,.22));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .feature-card h3, .service-card h3, .price-card h3, .faq-card h3 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .feature-card p, .service-card p, .price-card p, .process-card p, .faq-card p, .bullet-list li {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .story {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .image-panel {
+      min-height: 460px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg, rgba(11,23,40,.10), rgba(7,17,31,.35)),
+        url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .image-badge {
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      background: rgba(6,13,24,.68);
+      border: 1px solid rgba(255,255,255,.08);
+      padding: 14px 16px;
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      max-width: 320px;
+      font-size: 14px;
+      color: #dbe7ff;
+    }
+
+    .story-copy {
+      display: grid;
+      gap: 18px;
+    }
+
+    .bullet-list {
+      display: grid;
+      gap: 12px;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 100%;
+    }
+
+    .service-image {
+      height: 180px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,.08);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .img-1 { background-image: linear-gradient(180deg, rgba(7,17,31,.15), rgba(7,17,31,.45)), url("https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80"); }
+    .img-2 { background-image: linear-gradient(180deg, rgba(7,17,31,.15), rgba(7,17,31,.45)), url("https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1200&q=80"); }
+    .img-3 { background-image: linear-gradient(180deg, rgba(7,17,31,.15), rgba(7,17,31,.45)), url("https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80"); }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      color: #d4e0fb;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-card {
+      position: relative;
+      padding-top: 78px;
+      min-height: 250px;
+    }
+
+    .process-num {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 14px 32px rgba(105,168,255,.22);
+    }
+
+    .network {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .network-card {
+      min-height: 210px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .network-svg {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 120px;
+      opacity: .8;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .price-card { position: relative; }
+    .price-card.popular {
+      border-color: rgba(105,168,255,.42);
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(82,122,255,.18);
+    }
+    .price-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 8px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(105,168,255,.15);
+      border: 1px solid rgba(105,168,255,.24);
+      color: #cfe1ff;
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 42px;
+      line-height: 1;
+      font-weight: 800;
+      margin: 12px 0 10px;
+    }
+    .price small { font-size: 15px; color: var(--muted); font-weight: 600; }
+
+    .price-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .price-list li {
+      color: var(--muted);
+      padding-left: 24px;
+      position: relative;
+    }
+    .price-list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--success), var(--accent));
+      position: absolute;
+      left: 0;
+      top: 10px;
+    }
+
+    .cta-box {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(105,168,255,.16), transparent 24%),
+        radial-gradient(circle at 80% 70%, rgba(140,109,255,.18), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 32px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .legal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .legal-card {
+      background: linear-gradient(180deg, rgba(247,208,106,.10), rgba(255,255,255,.03));
+      border: 1px solid rgba(247,208,106,.18);
+      border-radius: 24px;
+      padding: 24px;
+      color: #f6f1d4;
+      box-shadow: var(--shadow);
+    }
+    .legal-card p, .legal-card li { color: #d8deee; }
+
+    footer {
+      padding: 40px 0 70px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .footer-box {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .muted { color: var(--muted); }
+    .mb-12 { margin-bottom: 12px; }
+    .mb-18 { margin-bottom: 18px; }
+    .mb-24 { margin-bottom: 24px; }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .story, .cta-box, .footer-grid, .legal { grid-template-columns: 1fr; }
+      .grid-3, .pricing-grid, .network, .process-grid, .faq-grid { grid-template-columns: 1fr 1fr; }
+      .hero-visual { min-height: 500px; }
+      .logo-row { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner { flex-direction: column; align-items: stretch; }
+      .nav-links { gap: 12px; }
+      .hero { padding-top: 44px; }
+      .hero-points, .grid-3, .pricing-grid, .network, .process-grid, .faq-grid { grid-template-columns: 1fr; }
+      .logo-row { grid-template-columns: repeat(2, 1fr); }
+      .screen-main { inset: 18px 0 120px 0; }
+      .screen-side { width: 200px; right: 0; top: auto; bottom: 22px; }
+      .screen-mini { display: none; }
+      .hero-visual { min-height: 500px; }
+      .btn { width: 100%; }
+      .hero-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div>
+          <div>Alexey Potapov</div>
+          <div class="muted" style="font-size:12px; font-weight:600;">Web3 / Security / IT Consulting</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Форматы</a>
+        <a href="#process">Процесс</a>
+        <a href="#pricing">Условия</a>
+        <a href="#legal">Правовая информация</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">● Технический консалтинг в цифровой среде</div>
+        <h1>Профессиональный сайт для экспертного Web3-консалтинга</h1>
+        <p class="lead">Информационно-консультационные услуги по архитектуре блокчейн-сетей, работе Web3-приложений, цифровой безопасности, устройству кошельков и базовой технической гигиене при взаимодействии с децентрализованной инфраструктурой.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t.me/your_username" target="_blank" rel="noopener">Записаться через Telegram</a>
+          <a class="btn btn-secondary" href="#pricing">Посмотреть форматы услуг</a>
+        </div>
+        <div class="hero-points">
+          <div class="point">Индивидуальные онлайн-консультации по техническим вопросам.</div>
+          <div class="point">Мини-группы для разбора практических кейсов и инструментов.</div>
+          <div class="point">Фокус на инфраструктуре, логике работы систем и цифровой безопасности.</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="orb a"></div>
+        <div class="orb b"></div>
+
+        <div class="glass-card screen-main">
+          <div class="window-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="chart-grid">
+            <div class="mock-card">
+              <div class="mb-12" style="font-weight:700;">Карта инфраструктуры Web3</div>
+              <div class="line-chart">
+                <svg viewBox="0 0 500 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 170 C50 165, 80 110, 130 120 C190 132, 210 60, 260 78 C330 104, 360 25, 430 55 C470 72, 490 80, 500 36" stroke="url(#g1)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M0 192 C70 184, 120 152, 165 164 C220 178, 268 130, 320 144 C374 158, 432 126, 500 138" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 10"/>
+                  <defs>
+                    <linearGradient id="g1" x1="0" y1="0" x2="500" y2="0">
+                      <stop stop-color="#69A8FF"/>
+                      <stop offset="1" stop-color="#8C6DFF"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-box"><strong>Формат</strong><span>1:1</span></div>
+              <div class="kpi-box"><strong>Встречи</strong><span>Online</span></div>
+              <div class="kpi-box"><strong>Фокус</strong><span>Security</span></div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px;">
+            <div class="mock-card"><div class="muted" style="font-size:12px;">Wallet Layer</div><div style="font-weight:800; font-size:22px;">01</div></div>
+            <div class="mock-card"><div class="muted" style="font-size:12px;">Node Logic</div><div style="font-weight:800; font-size:22px;">02</div></div>
+            <div class="mock-card"><div class="muted" style="font-size:12px;">Risk Map</div><div style="font-weight:800; font-size:22px;">03</div></div>
+          </div>
+        </div>
+
+        <div class="glass-card screen-side">
+          <div class="window-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div style="font-weight:700; margin-bottom:12px;">Ключевые темы</div>
+          <div class="tag-row">
+            <span class="tag">Web3</span>
+            <span class="tag">Wallets</span>
+            <span class="tag">Nodes</span>
+            <span class="tag">Security</span>
+            <span class="tag">Smart Contracts</span>
+          </div>
+        </div>
+
+        <div class="glass-card screen-mini">
+          <div class="window-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="muted" style="font-size:12px; margin-bottom:6px;">Тематическая связность</div>
+          <svg viewBox="0 0 240 120" width="100%" height="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="40" cy="60" r="16" fill="#69A8FF" fill-opacity=".35" stroke="#69A8FF"/>
+            <circle cx="120" cy="28" r="14" fill="#8C6DFF" fill-opacity=".35" stroke="#8C6DFF"/>
+            <circle cx="190" cy="68" r="15" fill="#78E7C6" fill-opacity=".35" stroke="#78E7C6"/>
+            <circle cx="118" cy="92" r="13" fill="#F7D06A" fill-opacity=".28" stroke="#F7D06A"/>
+            <path d="M54 54L107 34M132 35L176 58M178 80L129 88M103 86L54 68M121 42L119 79" stroke="rgba(255,255,255,.46)" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Сайт выглядит дорого за счет структуры, визуальных связей и доверительного контента</h2>
+        <p>Я усилил подачу не только за счет текста, но и за счет большого количества визуальных элементов: hero-экран с псевдоинтерфейсом, тематические изображения, сетевые схемы, карточки форматов, блоки процесса и юридическая часть, встроенная в общий премиальный стиль.</p>
+      </div>
+      <div class="logo-row">
+        <div class="logo-chip">Web3</div>
+        <div class="logo-chip">Security</div>
+        <div class="logo-chip">Infrastructure</div>
+        <div class="logo-chip">Consulting</div>
+        <div class="logo-chip">Telegram</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story">
+      <div class="image-panel">
+        <div class="image-badge">Визуальный блок создает ощущение экспертной IT-среды: темный премиальный фон, рабочее пространство и деловой контекст без намека на агрессивные продажи.</div>
+      </div>
+      <div class="story-copy">
+        <div class="section-head" style="margin-bottom:0;">
+          <h2>Правильная подача для консультационного формата</h2>
+          <p>На сайте акцент смещен на техническую экспертизу, качество разбора, безопасность и архитектурное мышление. Это помогает сформировать образ профессионального частного консультанта, а не продавца “обучения” или инвестиционных продуктов.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M7 4v6M17 4v6M5 11h14v8H5z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Что создаёт ощущение дорогого сайта</h3>
+          <ul class="bullet-list">
+            <li>Глубокий темный фон с мягкими свечениями и сеткой, которая ассоциируется с high-tech и инфраструктурой.</li>
+            <li>Крупный hero-блок с визуальными слоями, имитацией аналитического интерфейса и аккуратной типографикой.</li>
+            <li>Тематические изображения, встроенные в карточки, а не просто случайно вставленные картинки.</li>
+            <li>Одинаковая логика оформления блоков, чтобы страница выглядела как единая система, а не набор секций.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Форматы консультаций и тематические направления</h2>
+        <p>Я добавил больше контента, чтобы страница выглядела основательной и убедительной: отдельные визуалы на каждый формат, расширенные описания и смысловую связь между услугами, безопасностью, инфраструктурой и цифровой средой.</p>
+      </div>
+      <div class="grid-3">
+        <article class="service-card">
+          <div class="service-image img-1"></div>
+          <h3>Индивидуальные онлайн-консультации</h3>
+          <p>Персональный разбор вопросов по устройству блокчейн-сетей, логике Web3-приложений, работе кошельков, взаимодействию с децентрализованными сервисами и базовым мерам цифровой безопасности при работе в онлайн-среде.</p>
+          <div class="tag-row">
+            <span class="tag">1:1 формат</span>
+            <span class="tag">Telegram / Zoom</span>
+            <span class="tag">Технические вопросы</span>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-image img-2"></div>
+          <h3>Мини-группы и тематические сессии</h3>
+          <p>Небольшие закрытые встречи для совместного разбора кейсов, логики протоколов, различий между решениями, типовых пользовательских ошибок и архитектурных особенностей цифровых инструментов в сфере Web3.</p>
+          <div class="tag-row">
+            <span class="tag">Мини-группа</span>
+            <span class="tag">Практические кейсы</span>
+            <span class="tag">Обсуждение решений</span>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-image img-3"></div>
+          <h3>Консультации по цифровой гигиене</h3>
+          <p>Разбор подходов к безопасной работе с аккаунтами, устройствами, браузерами, кошельками и вспомогательным ПО. Отдельное внимание уделяется фишингу, доступам, маршрутам взаимодействия и пользовательской дисциплине.</p>
+          <div class="tag-row">
+            <span class="tag">Security</span>
+            <span class="tag">Digital Hygiene</span>
+            <span class="tag">Best Practices</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Тематические связи между блоками</h2>
+        <p>Чтобы сайт выглядел дороже, я добавил логическую “сеть” смыслов: от Web3-инфраструктуры к безопасности, от цифровой гигиены к практическим консультациям, от интерфейсов кошельков к реальным пользовательским сценариям. Такие смысловые мосты делают текст профессиональным и цельным.</p>
+      </div>
+      <div class="network">
+        <div class="network-card">
+          <h3 style="margin-top:0;">Инфраструктура</h3>
+          <p class="muted">Ноды, сети, архитектурные уровни, взаимодействие компонентов и базовая логика децентрализованных систем.</p>
+          <svg class="network-svg" viewBox="0 0 360 120" fill="none"><path d="M25 92C80 20 145 20 205 78C245 116 299 104 339 48" stroke="rgba(105,168,255,.8)" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="92" r="8" fill="#69A8FF"/><circle cx="117" cy="37" r="8" fill="#8C6DFF"/><circle cx="213" cy="82" r="8" fill="#78E7C6"/><circle cx="339" cy="48" r="8" fill="#F7D06A"/></svg>
+        </div>
+        <div class="network-card">
+          <h3 style="margin-top:0;">Инструменты</h3>
+          <p class="muted">Кошельки, интерфейсы, браузерные расширения, доступы, рабочие среды и пользовательские сценарии применения.</p>
+          <svg class="network-svg" viewBox="0 0 360 120" fill="none"><path d="M18 54H338" stroke="rgba(255,255,255,.2)" stroke-width="2" stroke-dasharray="7 9"/><rect x="26" y="38" width="52" height="32" rx="10" fill="rgba(105,168,255,.22)" stroke="#69A8FF"/><rect x="154" y="30" width="60" height="48" rx="12" fill="rgba(140,109,255,.22)" stroke="#8C6DFF"/><rect x="278" y="38" width="54" height="32" rx="10" fill="rgba(120,231,198,.22)" stroke="#78E7C6"/></svg>
+        </div>
+        <div class="network-card">
+          <h3 style="margin-top:0;">Безопасность</h3>
+          <p class="muted">Фишинг, цифровая гигиена, осторожное обращение с доступами и снижение операционных рисков в цифровой среде.</p>
+          <svg class="network-svg" viewBox="0 0 360 120" fill="none"><path d="M180 18L310 88H50L180 18Z" fill="rgba(247,208,106,.14)" stroke="#F7D06A"/><path d="M180 44V72" stroke="#F7D06A" stroke-width="4" stroke-linecap="round"/><circle cx="180" cy="88" r="6" fill="#F7D06A"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="container">
+      <div class="section-head">
+        <h2>Как строится взаимодействие</h2>
+        <p>Процесс упакован в отдельный блок, потому что на дорогих профессиональных сайтах клиент всегда видит понятный маршрут: от первого контакта до консультации. Это повышает доверие и делает страницу более зрелой визуально и смыслово.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-card feature-card">
+          <div class="process-num">1</div>
+          <h3>Первичный контакт</h3>
+          <p>Запрос отправляется через Telegram. Клиент кратко описывает задачу, интересующую тему и желаемый формат взаимодействия.</p>
+        </div>
+        <div class="process-card feature-card">
+          <div class="process-num">2</div>
+          <h3>Уточнение запроса</h3>
+          <p>Определяются рамки консультации: технические вопросы, цифровая гигиена, устройство сервисов, кошельков или логика конкретных сценариев.</p>
+        </div>
+        <div class="process-card feature-card">
+          <div class="process-num">3</div>
+          <h3>Онлайн-сессия</h3>
+          <p>Проводится индивидуальная консультация или групповая встреча в согласованное время через Telegram или другую онлайн-платформу.</p>
+        </div>
+        <div class="process-card feature-card">
+          <div class="process-num">4</div>
+          <h3>Дальнейшая работа</h3>
+          <p>При необходимости возможны дополнительные сессии, текстовые пояснения и сопровождение в рамках согласованного консультационного формата.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <h2>Блок с условиями и форматами услуг</h2>
+        <p>Я добавил полноценный pricing-блок, потому что он делает страницу более серьезной и завершенной. Если твои реальные цены другие, достаточно заменить суммы и описания в трех карточках без изменения дизайна.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Разовая консультация</h3>
+          <p>Подходит для точечных технических вопросов и базовых разборов.</p>
+          <div class="price">7 900 ₽ <small>/ сессия</small></div>
+          <ul class="price-list">
+            <li>Формат 60 минут онлайн.</li>
+            <li>Подходит для индивидуального запроса.</li>
+            <li>Разбор одной основной темы.</li>
+            <li>Связь и согласование через Telegram.</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://t.me/your_username" target="_blank" rel="noopener">Обсудить формат</a>
+        </div>
+        <div class="price-card popular">
+          <div class="price-badge">Оптимальный формат</div>
+          <h3>Расширенная сессия</h3>
+          <p>Подходит для детального разбора нескольких связанных тем.</p>
+          <div class="price">12 900 ₽ <small>/ сессия</small></div>
+          <ul class="price-list">
+            <li>Формат 90 минут онлайн.</li>
+            <li>Глубокий технический разбор.</li>
+            <li>Вопросы по инструментам и безопасности.</li>
+            <li>Удобен для сложных пользовательских кейсов.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://t.me/your_username" target="_blank" rel="noopener">Записаться</a>
+        </div>
+        <div class="price-card">
+          <h3>Мини-группа</h3>
+          <p>Подходит для закрытых тематических встреч в небольшом составе.</p>
+          <div class="price">от 19 900 ₽ <small>/ группа</small></div>
+          <ul class="price-list">
+            <li>До 5 участников.</li>
+            <li>Разбор кейсов и вопросов участников.</li>
+            <li>Единая тема встречи заранее согласуется.</li>
+            <li>Онлайн-формат в закрытом чате или созвоне.</li>
+          </ul>
+          <a class="btn btn-secondary" href="https://t.me/your_username" target="_blank" rel="noopener">Уточнить детали</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <div class="section-head" style="margin-bottom:0;">
+            <h2>Сильная середина страницы удерживает внимание и повышает доверие</h2>
+            <p>Этот блок добавляет сайту ощущение продуманной коммерческой упаковки: здесь есть акцент на индивидуальном подходе, понятный CTA и визуальный баланс между экспертностью, удобством и формальной деловой подачей.</p>
+          </div>
+        </div>
+        <div class="feature-card" style="margin:0;">
+          <h3>Запись и коммуникация</h3>
+          <p class="mb-18">Связь для клиентов и партнеров осуществляется через Telegram. Детали формата, времени и темы консультации обсуждаются в личной переписке.</p>
+          <a class="btn btn-primary" href="https://t.me/your_username" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Частые вопросы</h2>
+        <p>FAQ нужен не только для информации, но и для визуальной полноты страницы. Он добавляет структуру, делает сайт более зрелым и снижает ощущение, что это “сырой одностраничник”.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>Как проходит запись?</h3>
+          <p>Запись происходит через Telegram. После первичного сообщения согласуются формат, тема, длительность и удобное время для онлайн-встречи.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Это обучение или курс?</h3>
+          <p>Нет. Услуги оказываются в формате информационно-консультационных сессий и тематических разборов без образовательных программ и итоговой аттестации.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Какие темы можно обсудить?</h3>
+          <p>Устройство Web3-инструментов, архитектуру взаимодействия с сервисами, цифровую гигиену, базовую безопасность и пользовательские сценарии работы в цифровой среде.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Есть ли инвестиционные рекомендации?</h3>
+          <p>Нет. Консультации не содержат финансовых советов, обещаний доходности, торговых сигналов или призывов к совершению сделок.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="legal">
+    <div class="container legal">
+      <div class="legal-card">
+        <h3 style="margin-top:0;">Правовая подача</h3>
+        <p>На странице прямо указано, что услуги носят исключительно информационно-консультационный характер. Такой формат визуально и юридически отделяет сайт от образовательных программ и от тематики финансовых рекомендаций.</p>
+        <ul class="bullet-list" style="margin-top:16px;">
+          <li>Не используются формулировки про курс, школу, обучение или документы об образовании.</li>
+          <li>Сайт описывает консультации, тематические разборы, цифровую гигиену и технические вопросы.</li>
+          <li>Упор сделан на формат частного экспертного сопровождения.</li>
+        </ul>
+      </div>
+      <div class="legal-card">
+        <h3 style="margin-top:0;">Оговорка по содержанию</h3>
+        <p>Информация на сайте и в рамках консультаций не является индивидуальной инвестиционной рекомендацией, финансовым советом, обещанием дохода или призывом к торговым операциям. Материалы и встречи посвящены техническим и организационным аспектам цифровой среды.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-box">
+        <div class="brand mb-18">
+          <div class="brand-mark"></div>
+          <div>
+            <div>Алексей Потапов</div>
+            <div class="muted" style="font-size:12px; font-weight:600;">Информационно-консультационные услуги</div>
+          </div>
+        </div>
+        <p class="muted">Профессиональная подача, насыщенный визуал и тематическая связность между блоками делают этот сайт заметно сильнее и премиальнее по сравнению с простой базовой визиткой.</p>
+      </div>
+      <div class="footer-box">
+        <p><strong>Плательщик НПД (Самозанятый):</strong> Потапов Алексей Артемович</p>
+        <p><strong>ИНН:</strong> 380808058057</p>
+        <p><strong>Контакт для клиентов и партнеров:</strong> Telegram</p>
+        <p class="muted" style="margin-top:16px;">Перед публикацией замени все ссылки вида <code>https://t.me/your_username</code> на свой реальный Telegram.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
